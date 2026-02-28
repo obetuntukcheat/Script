@@ -1,0 +1,335 @@
+function copyScript(type) {
+  let scriptText = '';
+  let msgElement = document.getElementById(type + '-msg');
+
+  if (type === 'report') {
+    scriptText = `-- X-Kros | Report Bot Style UPDATE + Bullying | KRIZX 2026
+getgenv().ReportBot = true
+
+local Players = game:GetService("Players")
+local UIS = game:GetService("UserInputService")
+local LocalP = Players.LocalPlayer
+
+-- GUI
+local SG = Instance.new("ScreenGui", LocalP.PlayerGui)
+SG.Name = "XKrosReportBotUPD"
+SG.ResetOnSpawn = false
+
+local MainF = Instance.new("Frame", SG)
+MainF.Size = UDim2.new(0, 440, 0, 650)
+MainF.Position = UDim2.new(0.5, -220, 0.5, -325)
+MainF.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+MainF.BorderSizePixel = 0
+MainF.Active = true
+MainF.Draggable = true
+local UC = Instance.new("UICorner", MainF)
+UC.CornerRadius = UDim.new(0, 12)
+local Stroke = Instance.new("UIStroke", MainF)
+Stroke.Color = Color3.fromRGB(255, 50, 50)
+Stroke.Thickness = 2
+
+-- Header
+local Header = Instance.new("Frame", MainF)
+Header.Size = UDim2.new(1, 0, 0, 35)
+Header.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+Header.BorderSizePixel = 0
+local HUC = Instance.new("UICorner", Header)
+HUC.CornerRadius = UDim.new(0, 12)
+
+local Title = Instance.new("TextLabel", Header)
+Title.Size = UDim2.new(0.7, 0, 1, 0)
+Title.Position = UDim2.new(0.05, 0, 0, 0)
+Title.BackgroundTransparency = 1
+Title.Text = "Report player | YAMAS"
+Title.TextColor3 = Color3.new(1,1,1)
+Title.TextScaled = true
+Title.Font = Enum.Font.GothamBold
+
+local MinBtn = Instance.new("TextButton", Header)
+MinBtn.Size = UDim2.new(0, 35, 0, 35)
+MinBtn.Position = UDim2.new(1, -40, 0, 0)
+MinBtn.BackgroundColor3 = Color3.fromRGB(200, 0, 0)
+MinBtn.Text = "-"
+MinBtn.TextColor3 = Color3.new(1,1,1)
+MinBtn.TextScaled = true
+MinBtn.Font = Enum.Font.GothamBold
+local MinUC = Instance.new("UICorner", MinBtn)
+MinUC.CornerRadius = UDim.new(0, 8)
+
+local BodyF = Instance.new("Frame", MainF)
+BodyF.Size = UDim2.new(1, 0, 1, -35)
+BodyF.Position = UDim2.new(0, 0, 0, 35)
+BodyF.BackgroundTransparency = 1
+
+-- Player Input
+local PlayerBox = Instance.new("TextBox", BodyF)
+PlayerBox.Size = UDim2.new(0.9, 0, 0, 35)
+PlayerBox.Position = UDim2.new(0.05, 0, 0, 10)
+PlayerBox.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+PlayerBox.Text = "Target Username"
+PlayerBox.TextColor3 = Color3.new(1,1,1)
+PlayerBox.TextScaled = true
+PlayerBox.ClearTextOnFocus = true
+PlayerBox.Font = Enum.Font.Gotham
+
+-- Cheat Report (sama)
+local CheatTitle = Instance.new("TextLabel", BodyF)
+CheatTitle.Size = UDim2.new(0.9, 0, 0, 25)
+CheatTitle.Position = UDim2.new(0.05, 0, 0, 55)
+CheatTitle.BackgroundTransparency = 1
+CheatTitle.Text = "CHEAT REPORT"
+CheatTitle.TextColor3 = Color3.fromRGB(255, 150, 0)
+CheatTitle.TextScaled = true
+CheatTitle.Font = Enum.Font.GothamBold
+
+local CheatShort = {
+    "1. Speed Hack",
+    "2. Fly Hack",
+    "3. Noclip / Ghost",
+    "4. ESP / Wallhack",
+    "5. Aimbot / Auto Aim",
+    "6. Kill Aura / Auto Kill"
+}
+
+local CheatLong = {
+    "The player is using unauthorized modifications to increase their WalkSpeed beyond normal limits, allowing them to move at unnatural speeds across the map. This violates Roblox Community Standards Section 3: Exploiting/Cheating.",
+    "The player is exploiting flight capabilities without any game mechanic support, hovering and flying freely in areas where it is not permitted. This is a clear violation of Roblox Terms of Use regarding cheating and exploitation.",
+    "The player is able to pass through solid objects and walls (noclipping), gaining unfair access to restricted areas. This exploit disrupts fair gameplay and violates Roblox rules against using third-party software to alter game behavior.",
+    "The player is utilizing ESP/wallhack to see other players, items, or hidden elements through walls and obstacles. This provides an unfair advantage and breaches Roblox Community Standards on cheating.",
+    "The player is employing aimbot or auto-aim scripts to achieve perfect headshots and targeting without skill. This is blatant cheating and violates Roblox policies on third-party modifications.",
+    "The player has an active kill aura or auto-attack script that damages/kills nearby players automatically. This exploit ruins the experience for others and is strictly prohibited under Roblox Terms of Service."
+}
+
+for i = 1, 6 do
+    local Btn = Instance.new("TextButton", BodyF)
+    Btn.Size = UDim2.new(0.9, 0, 0, 28)
+    Btn.Position = UDim2.new(0.05, 0, 0, 80 + (i-1)*30)
+    Btn.BackgroundColor3 = Color3.fromRGB(60, 20, 20)
+    Btn.Text = CheatShort[i]
+    Btn.TextColor3 = Color3.new(1,1,1)
+    Btn.TextScaled = true
+    Btn.Font = Enum.Font.Gotham
+    Btn.TextXAlignment = Enum.TextXAlignment.Left
+    local BUC = Instance.new("UICorner", Btn)
+    BUC.CornerRadius = UDim.new(0, 6)
+    Btn.MouseButton1Click:Connect(function()
+        setclipboard(CheatLong[i])
+        Btn.BackgroundColor3 = Color3.fromRGB(0, 150, 0)
+        wait(0.4)
+        Btn.BackgroundColor3 = Color3.fromRGB(60, 20, 20)
+    end)
+end
+
+-- Zepeto Report (sama)
+local ZepTitle = Instance.new("TextLabel", BodyF)
+ZepTitle.Size = UDim2.new(0.9, 0, 0, 25)
+ZepTitle.Position = UDim2.new(0.05, 0, 0, 260)
+ZepTitle.BackgroundTransparency = 1
+ZepTitle.Text = "ZEPETO REPORT"
+ZepTitle.TextColor3 = Color3.fromRGB(0, 200, 0)
+ZepTitle.TextScaled = true
+ZepTitle.Font = Enum.Font.GothamBold
+
+local ZepShort = {
+    "1. Zepeto Avatar Illegal",
+    "2. Custom Zepeto Skin",
+    "3. Zepeto Character Used",
+    "4. Zepeto Mod Detected",
+    "5. Zepeto Elements Present",
+    "6. Zepeto Bahenol (NSFW)"
+}
+
+local ZepLong = {
+    "The player is using an unauthorized Zepeto avatar that violates Roblox Community Standards on third-party integrations and avatar importation without permission.",
+    "The player has imported or applied custom Zepeto skins/textures that are not approved by Roblox, resulting in prohibited modifications to character appearance.",
+    "The player is actively using a Zepeto-based character model in this Roblox experience, which is against the platform's rules regarding external avatar systems.",
+    "Detection of Zepeto modification tools or scripts being used to alter the player's avatar in-game, constituting exploitation and cheating.",
+    "The player's character contains visible Zepeto elements, assets, or branding that are not permitted in this Roblox environment.",
+    "The player is utilizing a Zepeto avatar with inappropriate, NSFW, or 'bahenol' modifications that violate Roblox Community Standards on sexual content and mature themes (Section 2)."
+}
+
+for i = 1, 6 do
+    local Btn = Instance.new("TextButton", BodyF)
+    Btn.Size = UDim2.new(0.9, 0, 0, 28)
+    Btn.Position = UDim2.new(0.05, 0, 0, 285 + (i-1)*30)
+    Btn.BackgroundColor3 = Color3.fromRGB(20, 60, 20)
+    Btn.Text = ZepShort[i]
+    Btn.TextColor3 = Color3.new(1,1,1)
+    Btn.TextScaled = true
+    Btn.Font = Enum.Font.Gotham
+    Btn.TextXAlignment = Enum.TextXAlignment.Left
+    local BUC = Instance.new("UICorner", Btn)
+    BUC.CornerRadius = UDim.new(0, 6)
+    Btn.MouseButton1Click:Connect(function()
+        setclipboard(ZepLong[i])
+        Btn.BackgroundColor3 = Color3.fromRGB(0, 150, 0)
+        wait(0.4)
+        Btn.BackgroundColor3 = Color3.fromRGB(20, 60, 20)
+    end)
+end
+
+-- Bullying Report (baru)
+local BullyTitle = Instance.new("TextLabel", BodyF)
+BullyTitle.Size = UDim2.new(0.9, 0, 0, 25)
+BullyTitle.Position = UDim2.new(0.05, 0, 0, 465)
+BullyTitle.BackgroundTransparency = 1
+BullyTitle.Text = "BULLYING REPORT"
+BullyTitle.TextColor3 = Color3.fromRGB(255, 100, 100)
+BullyTitle.TextScaled = true
+BullyTitle.Font = Enum.Font.GothamBold
+
+local BullyShort = {
+    "1. Harassment / Verbal Abuse",
+    "2. Threats of Harm",
+    "3. Targeted Insults",
+    "4. Spamming Toxic Chat",
+    "5. Cyberbullying Group",
+    "6. Doxxing / Personal Info Leak"
+}
+
+local BullyLong = {
+    "The player is engaging in repeated harassment and verbal abuse towards other players, using offensive language and derogatory terms. This violates Roblox Community Standards Section 1: Bullying and Harassment.",
+    "The player has issued direct threats of harm or violence against other users or their accounts. Such behavior is strictly prohibited and constitutes a serious violation of Roblox Terms of Use.",
+    "The player is repeatedly targeting specific individuals with personal insults, slurs, or demeaning comments intended to humiliate or distress them. This targeted bullying breaches Roblox policies on respectful communication.",
+    "The player is spamming toxic, offensive, or hateful messages in chat to disrupt and upset the community. This form of harassment violates Roblox Community Standards on spam and inappropriate content.",
+    "The player is participating in or organizing group bullying efforts, encouraging others to target and harass specific players. Coordinated cyberbullying is a severe violation of Roblox rules.",
+    "The player has attempted to dox or share personal information (real name, address, phone number, etc.) of other users without consent. Doxxing is a major breach of privacy and safety standards on Roblox."
+}
+
+for i = 1, 6 do
+    local Btn = Instance.new("TextButton", BodyF)
+    Btn.Size = UDim2.new(0.9, 0, 0, 28)
+    Btn.Position = UDim2.new(0.05, 0, 0, 490 + (i-1)*30)
+    Btn.BackgroundColor3 = Color3.fromRGB(80, 20, 20)
+    Btn.Text = BullyShort[i]
+    Btn.TextColor3 = Color3.new(1,1,1)
+    Btn.TextScaled = true
+    Btn.Font = Enum.Font.Gotham
+    Btn.TextXAlignment = Enum.TextXAlignment.Left
+    local BUC = Instance.new("UICorner", Btn)
+    BUC.CornerRadius = UDim.new(0, 6)
+    Btn.MouseButton1Click:Connect(function()
+        setclipboard(BullyLong[i])
+        Btn.BackgroundColor3 = Color3.fromRGB(0, 150, 0)
+        wait(0.4)
+        Btn.BackgroundColor3 = Color3.fromRGB(80, 20, 20)
+    end)
+end
+
+-- Minimize logic
+MinBtn.MouseButton1Click:Connect(function()
+    if MainF.Size.Y.Offset > 100 then
+        BodyF.Visible = false
+        MainF.Size = UDim2.new(0, 440, 0, 50)
+        MinBtn.Text = "+"
+    else
+        BodyF.Visible = true
+        MainF.Size = UDim2.new(0, 440, 0, 650)
+        MinBtn.Text = "-"
+    end
+end)
+
+print("Report Bot UPDATE + Bullying Loaded | Minimize work | Copy panjang bot | KRIZX 👑")`;
+  } else if (type === 'adaption') {
+    scriptText = `--[[
+    MODIFIED FLASHBACK SCRIPT (ADAPTATION VERSION)
+    Original by: (Universal-Script-Flashback-Script-26745)
+    Modified for: ADAPTATION & READAPTATION
+]]
+
+local ScreenGui = Instance.new("ScreenGui")
+local MainFrame = Instance.new("Frame")
+local AdaptationBtn = Instance.new("TextButton")
+local ReadaptationBtn = Instance.new("TextButton")
+
+-- UI Setup (Adaptasi Visual)
+ScreenGui.Parent = game.CoreGui
+MainFrame.Name = "AdaptationMenu"
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+MainFrame.Position = UDim2.new(0.5, -75, 0.5, -50)
+MainFrame.Size = UDim2.new(0, 150, 0, 100)
+MainFrame.Active = true
+MainFrame.Draggable = true -- Biar bisa digeser kalau ganggu
+
+-- Tombol ADAPTATION (Ganti dari Flashback)
+AdaptationBtn.Name = "AdaptationBtn"
+AdaptationBtn.Parent = MainFrame
+AdaptationBtn.BackgroundColor3 = Color3.fromRGB(50, 200, 50)
+AdaptationBtn.Size = UDim2.new(1, -10, 0.4, 0)
+AdaptationBtn.Position = UDim2.new(0, 5, 0, 5)
+AdaptationBtn.Text = "ADAPTATION" -- Sesuai request!
+AdaptationBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+AdaptationBtn.Font = Enum.Font.SourceSansBold
+AdaptationBtn.TextSize = 14
+
+-- Tombol READAPTATION (Ganti dari Reset)
+ReadaptationBtn.Name = "ReadaptationBtn"
+ReadaptationBtn.Parent = MainFrame
+ReadaptationBtn.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+ReadaptationBtn.Size = UDim2.new(1, -10, 0.4, 0)
+ReadaptationBtn.Position = UDim2.new(0, 5, 0.5, 5)
+ReadaptationBtn.Text = "READAPTATION" -- Sesuai request!
+ReadaptationBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+ReadaptationBtn.Font = Enum.Font.SourceSansBold
+ReadaptationBtn.TextSize = 14
+
+-- Logic Flashback (Internal Logic)
+local frames = {}
+local isRec = true
+
+game:GetService("RunService").Heartbeat:Connect(function()
+    if isRec then
+        local char = game.Players.LocalPlayer.Character
+        if char and char:FindFirstChild("HumanoidRootPart") then
+            table.insert(frames, 1, char.HumanoidRootPart.CFrame)
+            if #frames > 500 then table.remove(frames) end
+        end
+    end
+end)
+
+AdaptationBtn.MouseButton1Click:Connect(function()
+    isRec = false
+    local char = game.Players.LocalPlayer.Character
+    if char and char:FindFirstChild("HumanoidRootPart") then
+        for i = 1, #frames do
+            char.HumanoidRootPart.CFrame = frames[i]
+            task.wait(0.01)
+        end
+    end
+    isRec = true
+end)
+
+ReadaptationBtn.MouseButton1Click:Connect(function()
+    frames = {}
+    print("Positions READAPTED!")
+end)`;
+  }
+
+  // Coba clipboard API
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(scriptText).then(() => {
+      msgElement.innerText = 'Script copied! Paste di executor lu';
+      msgElement.style.color = '#0f0';
+    }).catch(() => {
+      fallbackManualCopy(scriptText, msgElement);
+    });
+  } else {
+    fallbackManualCopy(scriptText, msgElement);
+  }
+}
+
+function fallbackManualCopy(text, msgElement) {
+  msgElement.innerText = 'Gagal auto-copy. Long press di bawah & select all → copy:';
+  msgElement.style.color = '#ff0';
+
+  const pre = document.createElement('pre');
+  pre.style.background = '#111';
+  pre.style.padding = '15px';
+  pre.style.border = '1px solid #0f0';
+  pre.style.overflow = 'auto';
+  pre.style.maxHeight = '300px';
+  pre.style.whiteSpace = 'pre-wrap';
+  pre.textContent = text;
+  msgElement.parentNode.insertBefore(pre, msgElement.nextSibling);
+}
